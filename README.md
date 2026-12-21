@@ -190,3 +190,19 @@ In practice, for the people this was built for, nothing changes. Running it for 
 The entire **v1.x** line, up to and including v1.17.3, was released under the MIT licence. That grant is irrevocable: anyone who obtained those versions keeps their MIT rights to that code permanently. The AGPL terms apply from **v2.0.0** onward.
 
 If the AGPL genuinely does not work for your situation, open a [GitHub Discussion](https://github.com/JvWageningen/job-scout/discussions) — a separate arrangement is possible in principle.
+
+## Developer verification
+
+Run `bash scripts/verify.sh` from a Git checkout with Python 3.12.
+Git Bash works on Windows. The offline check reads release metadata and compiles
+tracked Python sources without starting the application.
+
+After setting up the development environment, `bash scripts/verify.sh --full` also runs
+
+```bash
+uv run --locked pytest -q
+```
+
+Use the existing semantic release workflow to publish versions and generate release notes. Record user-visible changes in CHANGELOG.md.
+
+Use synthetic candidate profiles and recorded job responses. Check duplicate imports and retries without sending applications or notifications.
